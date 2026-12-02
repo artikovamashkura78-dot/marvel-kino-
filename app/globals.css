@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 43 96% 56%;
+    --secondary-foreground: 0 0% 0%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 0 84.2% 60.2%;
+  }
+}
+
+body {
+  background-color: #000000;
+  color: #f4f4f5;
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c53030;
+}
+
+/* Custom Utilities / Effects */
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.6), 0 0 20px rgba(229, 9, 20, 0.4);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.6), 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.shadow-neon-red {
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.25), 0 0 30px rgba(229, 9, 20, 0.15);
+}
+
+.shadow-neon-gold {
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.25), 0 0 30px rgba(251, 191, 36, 0.15);
+}
+
+.border-neon-red {
+  border-color: rgba(229, 9, 20, 0.5);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.15);
+}
+
+.border-neon-gold {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.15);
+}
+
+.glassmorphism {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Seat map legend and animations */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s infinite ease-in-out;
+}
+
+/* Custom Marvel Logo Styling */
+.marvel-logo {
+  background: #e50914;
+  color: white;
+  padding: 0px 8px;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  transform: skewX(-10deg);
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.8);
+}

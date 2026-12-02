@@ -1,0 +1,104 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String   // Hashed password
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Movie {
+  id           String     @id @default(uuid())
+  title        String
+  titleEn      String     // English title, used for TMDB lookup
+  genre        String
+  duration     Int        // In minutes
+  rating       Float      // IMDb/TMDB rating
+  description  String
+  releaseYear  Int
+  posterUrl    String
+  trailerUrl   String     // YouTube URL
+  bannerUrl    String     // Backdrop URL
+  isPopular    Boolean    @default(false)
+  isNowShowing Boolean    @default(true)
+  isComingSoon Boolean    @default(false)
+  releaseDate  String?    // e.g. "2024-07-26"
+  director     String?    // e.g. "Shawn Levy"
+  status       String?    @default("Released") // "Released" or "Coming Soon"
+  createdAt    DateTime   @default(now())
+  showtimes    Showtime[]
+}
+
+model Showtime {
+  id        String    @id @default(uuid())
+  movieId   String
+  movie     Movie     @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  date      String    // Format: YYYY-MM-DD
+  time      String    // Format: HH:MM
+  hall      String    // e.g. "IMAX", "Zal 1", "VIP"
+  price     Float     // Ticket price in UZS
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+}
+
+model Booking {
+  id           String   @id @default(uuid())
+  bookingCode  String   @unique // e.g. "MC-123456"
+  firstName    String
+  lastName     String
+  phone        String
+  showtimeId   String
+  showtime     Showtime @relation(fields: [showtimeId], references: [id], onDelete: Cascade)
+  ticketsCount Int
+  totalPrice   Float
+  status       String   @default("CONFIRMED") // CONFIRMED, CANCELLED
+  createdAt    DateTime @default(now())
+  seats        Seat[]
+}
+
+model Seat {
+  id         String   @id @default(uuid())
+  row        Int
+  number     Int
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  showtimeId String
+
+  @@unique([showtimeId, row, number])
+}
+
+model Banner {
+  id        String   @id @default(uuid())
+  title     String
+  subtitle  String
+  imageUrl  String
+  link      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Character {
+  id          String   @id @default(uuid())
+  name        String
+  realName    String
+  image       String
+  description String
+  movies      String   // Comma-separated movie names or IDs
+  status      String   @default("Active") // e.g. Active, Retired, Deceased
+  createdAt   DateTime @default(now())
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+}
